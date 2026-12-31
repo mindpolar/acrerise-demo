@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { asset } from "@/shared/asset";
 import { FLOOR_COUNT, HOMES, type HomeId, type Room } from "@/shared/building";
 import { AMENITIES, DEMO, PLACES, type PlaceId } from "@/shared/content";
 import type { Beat, DrawingScene } from "../_scene/scene";
@@ -135,9 +136,8 @@ export function Story() {
         </div>
         <div className="d1-photo" aria-hidden={step !== "real"}>
           <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/demo-1/tower-tall.webp" />
-            { }
-            <img src="/demo-1/tower-wide.webp" alt="Artist's impression of the tower in morning light, with its garden and pool." loading="lazy" decoding="async" />
+            <source media="(max-aspect-ratio: 1/1)" srcSet={asset("/demo-1/tower-tall.webp")} />
+            <img src={asset("/demo-1/tower-wide.webp")} alt="Artist's impression of the tower in morning light, with its garden and pool." loading="lazy" decoding="async" />
           </picture>
         </div>
 
@@ -166,7 +166,7 @@ export function Story() {
           })}
           {PINS.map((p) => (
             <button key={p.id} type="button" ref={tag(`tower:${p.id}`)} className="d1-pin" data-at={p.at} data-at-tall={p.tall} onClick={() => setPicture(p.picture)}>
-              <Image src={`/demo-1/pictures/${p.picture}-s.webp`} alt="" width={168} height={112} />
+              <Image src={asset(`/demo-1/pictures/${p.picture}-s.webp`)} alt="" width={168} height={112} />
               <span>{p.name}</span>
             </button>
           ))}

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/shared/asset";
 import { Dialog } from "./Dialog";
 import { PICTURES } from "./pictures";
 
@@ -45,7 +46,7 @@ function Track({ first, onClose }: { first: number; onClose: () => void }) {
       >
         {PICTURES.map((q, i) => (
           <div key={q.id} className="d1-slide">
-            {Math.abs(i - at) < 2 && <Image src={`/demo-1/pictures/${q.id}.webp`} alt={q.alt} fill sizes="100vw" />}
+            {Math.abs(i - at) < 2 && <Image src={asset(`/demo-1/pictures/${q.id}.webp`)} alt={q.alt} fill sizes="100vw" />}
           </div>
         ))}
       </div>
